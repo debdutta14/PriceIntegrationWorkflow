@@ -12,7 +12,7 @@
             "isTerminated": false
         },
         "PromotionalPrice": {
-            "promotionalPrice": 28.00,
+            "promotionPrice": 28.00,
             "startingFrom": "2026-09-01T103000",
             "endingAt": "2026-09-16T190000"
         },
@@ -31,7 +31,7 @@
             "isTerminated": false
         },
         "PromotionalPrice": {
-            "promotionalPrice": 7.00,
+            "promotionPrice": 7.00,
             "startingFrom": "2026-09-01T103000",
             "endingAt": "2026-09-16T190000"
         },

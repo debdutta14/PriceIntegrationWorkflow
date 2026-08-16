@@ -9,7 +9,7 @@
 	<SellingUOM>INR</SellingUOM>
 	<SellingPrice>
 		<BasePrice>25.50</BasePrice>
-		<Reg_Price>
+		<RegPrice>
 			<ChangePrice>false</ChangePrice>
 			<Price>30.00</Price>
 			<ApplyTime>

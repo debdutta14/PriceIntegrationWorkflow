@@ -7,19 +7,26 @@ using Newtonsoft.Json.Linq;
 using Microsoft.Extensions.Configuration;
 using Azure.Messaging.ServiceBus;
 using Microsoft.Azure.Functions.Worker.Extensions.ServiceBus;
-using PriceMs.DTO;
+using PriceMS.DTO;
+using PriceMS.Transformer;
+using System.Xml.Linq;
 
 namespace PriceMS.Function;
 
 public class PriceQueueTriggerFA
 {
     private readonly ILogger<PriceQueueTriggerFA> _logger;
+    private readonly IPriceTransFormerService _priceTransFormerService;
     private readonly ServiceBusReceiver _receiver;
+    private readonly ServiceBusSender _sender;
 
-    public PriceQueueTriggerFA(ILogger<PriceQueueTriggerFA> logger, ServiceBusClient client)
+    public PriceQueueTriggerFA(ILogger<PriceQueueTriggerFA> logger, IPriceTransFormerService priceTransFormerService, ServiceBusClient client)
     {
         _logger = logger;
+        _priceTransFormerService = priceTransFormerService;
         _receiver = client.CreateReceiver("sbq-pl-a-001-01");
+        _sender = client.CreateSender("");
+        
     }
 
     [Function("PriceQueueTriggerFA")]
@@ -43,7 +50,14 @@ public class PriceQueueTriggerFA
 
         List<InputDTO> priceDataList = JsonConvert.DeserializeObject<List<InputDTO>>(message!.Body.ToString()) ?? throw new NullReferenceException("Message Body can't be null.");
 
-        //List<OutputDTO> transformedData = 
+        List<XElement> transformedPayload = _priceTransFormerService.TransformPricePayload(priceDataList);
+
+        // foreach(XElement payload in transformedPayload)
+        // {
+        //     _logger.LogInformation(payload.ToString());
+        // }
+
+
 
 
 
