@@ -1,0 +1,40 @@
+[
+    {
+        "locationID": "92",
+        "locationName": "Kolkata",
+        "sku": "10010",
+        "initialPrice": 25.50,
+        "currency": "INR",
+        "RegularPrice": {
+            "regPrice": 30.00,
+            "startingFrom": "2026-04-01T113000",
+            "endingAt": "2027-01-26T173000",
+            "isTerminated": false
+        },
+        "PromotionalPrice": {
+            "promotionalPrice": 28.00,
+            "startingFrom": "2026-09-01T103000",
+            "endingAt": "2026-09-16T190000"
+        },
+        "publishTime": "2026-3-27T164240"
+    },
+    {
+        "locationID": "99",
+        "locationName": "Mumbai",
+        "sku": "10011",
+        "initialPrice": 5.50,
+        "currency": "INR",
+        "RegularPrice": {
+            "regPrice": 10.00,
+            "startingFrom": "2026-04-01T113000",
+            "endingAt": "2027-01-26T173000",
+            "isTerminated": false
+        },
+        "PromotionalPrice": {
+            "promotionalPrice": 7.00,
+            "startingFrom": "2026-09-01T103000",
+            "endingAt": "2026-09-16T190000"
+        },
+        "publishTime": "2026-3-27T164240"
+    }
+]
