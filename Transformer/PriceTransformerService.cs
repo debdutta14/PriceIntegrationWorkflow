@@ -6,13 +6,18 @@ namespace PriceMS.Transformer;
 
 public class PriceTransformerService : IPriceTransFormerService
 {
-    public List<XElement> TransformPricePayload(List<InputDTO> inputDTOs)
+    public List<XDocument> TransformPricePayload(List<InputDTO> inputDTOs)
     {
-        List<XElement> outputList = new List<XElement>();
+        List<XDocument> outputList = new List<XDocument>();
         foreach(InputDTO inputDTO in inputDTOs)
         {
             XElement output = Transform(inputDTO);
-            outputList.Add(output);
+            XDocument document = new XDocument(
+                output
+            );
+            //string xmlPayload = document.ToString();
+            //Console.WriteLine(xmlPayload);
+            outputList.Add(document);
         }
         return outputList;
     }
